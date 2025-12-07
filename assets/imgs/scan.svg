@@ -1,0 +1,120 @@
+<svg id="扫码" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="268" viewBox="0 0 200 268">
+  <defs>
+    <style>
+      .cls-1, .cls-7 {
+        fill: #2066b5;
+      }
+
+      .cls-13, .cls-2, .cls-3, .cls-5 {
+        fill: #59a0f0;
+      }
+
+      .cls-2 {
+        filter: url(#filter);
+      }
+
+      .cls-3 {
+        filter: url(#filter-2);
+      }
+
+      .cls-4, .cls-6, .cls-8 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        opacity: 0.3;
+      }
+
+      .cls-11, .cls-12, .cls-13, .cls-7 {
+        fill-rule: evenodd;
+      }
+
+      .cls-8 {
+        opacity: 0.9;
+      }
+
+      .cls-12, .cls-9 {
+        fill: #aed1f8;
+      }
+
+      .cls-9 {
+        filter: url(#filter-3);
+      }
+
+      .cls-10 {
+        filter: url(#filter-4);
+      }
+
+      .cls-11 {
+        fill: #8bbdf5;
+        opacity: 0.8;
+      }
+
+      .cls-14 {
+        font-size: 32px;
+        fill: #2a76cd;
+        font-family: PingFang-SC-Bold, PingFang;
+      }
+    </style>
+    <filter id="filter" x="17" y="167" width="167" height="23" filterUnits="userSpaceOnUse">
+      <feOffset result="offset" dy="-2" in="SourceAlpha"/>
+      <feGaussianBlur result="blur" stdDeviation="2"/>
+      <feFlood result="flood" flood-color="#00346f" flood-opacity="0.2"/>
+      <feComposite result="composite" operator="in" in2="blur"/>
+      <feBlend result="blend" in="SourceGraphic"/>
+    </filter>
+    <filter id="filter-2" x="17" y="21" width="167" height="73" filterUnits="userSpaceOnUse">
+      <feOffset result="offset" dy="2" in="SourceAlpha"/>
+      <feGaussianBlur result="blur" stdDeviation="2"/>
+      <feFlood result="flood" flood-color="#00346f" flood-opacity="0.2"/>
+      <feComposite result="composite" operator="in" in2="blur"/>
+      <feBlend result="blend" in="SourceGraphic"/>
+    </filter>
+    <filter id="filter-3" x="81" y="87" width="39" height="27" filterUnits="userSpaceOnUse">
+      <feOffset result="offset" dy="2" in="SourceAlpha"/>
+      <feGaussianBlur result="blur" stdDeviation="2"/>
+      <feFlood result="flood" flood-color="#00346f" flood-opacity="0.1"/>
+      <feComposite result="composite" operator="in" in2="blur"/>
+      <feBlend result="blend" in="SourceGraphic"/>
+    </filter>
+    <filter id="filter-4" filterUnits="userSpaceOnUse">
+      <feOffset result="offset" dy="-2" in="SourceAlpha"/>
+      <feGaussianBlur result="blur" stdDeviation="2"/>
+      <feFlood result="flood" flood-color="#00346f" flood-opacity="0.2"/>
+      <feComposite result="composite" operator="in" in2="blur"/>
+      <feBlend result="blend" in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="yi饮水机">
+    <g id="机身">
+      <rect id="矩形_7" data-name="矩形 7" class="cls-1" x="32" y="84" width="136" height="88"/>
+      <path id="矩形_8" data-name="矩形 8" class="cls-2" d="M30,172H170a10,10,0,0,1,10,10v6a0,0,0,0,1,0,0H20a0,0,0,0,1,0,0v-6A10,10,0,0,1,30,172Z"/>
+      <path id="圆角矩形_2" data-name="圆角矩形 2" class="cls-3" d="M28,22H172a8,8,0,0,1,8,8V76a12,12,0,0,1-12,12H32A12,12,0,0,1,20,76V30A8,8,0,0,1,28,22Z"/>
+    </g>
+    <g id="中控屏">
+      <rect id="BG" class="cls-4" x="35" y="32" width="130" height="44" rx="5" ry="5"/>
+      <g id="电子屏">
+        <path id="x显示屏" class="cls-4" d="M40,32h66a0,0,0,0,1,0,0V76a0,0,0,0,1,0,0H40a5,5,0,0,1-5-5V37A5,5,0,0,1,40,32Z"/>
+        <rect id="显示内容" class="cls-5" x="43" y="43" width="41" height="4"/>
+        <rect id="显示内容-2" data-name="显示内容" class="cls-5" x="43" y="53" width="27" height="4"/>
+        <rect id="显示内容-3" data-name="显示内容" class="cls-5" x="43" y="63" width="31" height="4"/>
+      </g>
+      <g id="摄像头">
+        <circle id="椭圆_3" data-name="椭圆 3" class="cls-5" cx="128" cy="54" r="15"/>
+        <circle id="椭圆_3_拷贝" data-name="椭圆 3 拷贝" class="cls-1" cx="128" cy="54" r="9.375"/>
+        <rect id="圆角矩形_5" data-name="圆角矩形 5" class="cls-6" x="128" y="48" width="6" height="6" rx="2" ry="2"/>
+      </g>
+      <path id="三个指示灯" class="cls-7" d="M429,973a3,3,0,1,1-3,3A3,3,0,0,1,429,973Zm0,10a3,3,0,1,1-3,3A3,3,0,0,1,429,983Zm0,10a3,3,0,1,1-3,3A3,3,0,0,1,429,993Z" transform="translate(-275 -932)"/>
+    </g>
+    <g id="出水头">
+      <rect id="圆角矩形_4" data-name="圆角矩形 4" class="cls-8" x="95" y="102" width="10" height="12" rx="5" ry="5"/>
+      <path id="圆角矩形_3" data-name="圆角矩形 3" class="cls-9" d="M84,88h32a0,0,0,0,1,0,0V98a10,10,0,0,1-10,10H94A10,10,0,0,1,84,98V88A0,0,0,0,1,84,88Z"/>
+    </g>
+    <g id="水杯" class="cls-10">
+      <path id="矩形_9" data-name="矩形 9" class="cls-11" d="M361,1073s9.27,5.02,14.286,0c5.28-5.28,13.714,0,13.714,0l-2,31H363Z" transform="translate(-275 -932)"/>
+      <path id="矩形_9_拷贝" data-name="矩形 9 拷贝" class="cls-12" d="M363,1104l-4-48h32l-4,48H363Zm26-46H361l4,44h20Z" transform="translate(-275 -932)"/>
+    </g>
+    <path id="形状_11_拷贝_2" data-name="形状 11 拷贝 2" class="cls-13" d="M321,936H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm0,0H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm0,0H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm0,0H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm0,0H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm0,0H279v42h-4V936a3.689,3.689,0,0,1,4-4h42v4Zm108,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4Zm0,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4Zm0,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4Zm0,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4Zm0,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4Zm0,0h42v42h4V936a3.689,3.689,0,0,0-4-4H429v4ZM321,1136H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm0,0H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm0,0H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm0,0H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm0,0H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm0,0H279v-42h-4v42a3.689,3.689,0,0,0,4,4h42v-4Zm108,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Zm0,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Zm0,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Zm0,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Zm0,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Zm0,0h42v-42h4v42a3.689,3.689,0,0,1-4,4H429v-4Z" transform="translate(-275 -932)"/>
+  </g>
+  <text id="扫码饮水" class="cls-14" x="36.317" y="260.795">扫码饮水</text>
+</svg>

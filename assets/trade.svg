@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="34" viewBox="0 0 32 34">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="形状_7" data-name="形状 7" class="cls-1" d="M110,588l-1-1,1-1h-5v-2h9Zm-1-9,1,1-1,1h5v2h-9Zm0.456-3.295A7.647,7.647,0,1,0,117,583.351a7.523,7.523,0,0,0-7.547-7.646h0Zm0,0M100,584H88v-2h12a9.261,9.261,0,0,1,1-4H88v-2h15c1.14-1.14,4.684-3,7-3V560a3.239,3.239,0,0,0-3-3H88a3.239,3.239,0,0,0-3,3v26a3.239,3.239,0,0,0,3,3h14A13.1,13.1,0,0,1,100,584Zm-1-22h7v2H99v-2Zm0,7h7v2H99v-2Zm-9-7,2,3h0l2-3h2l-2,3h2v2H93v1h3v2H93v2H91v-2H88v-2h3v-1H88v-2h2l-2-3h2Z" transform="translate(-85 -557)"/>
+</svg>

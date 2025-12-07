@@ -1,0 +1,90 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="title">
+            <text>卡片绑定</text>
+        </view>
+        <view class="form">
+            <view class="form-item">
+                <radio-group bindchange="updataRadio">
+                    <label wx:for="{{bindTypeList}}" wx:key="index">
+                        <radio checked="{{item.checked}}" color="#fff" value="{{item.value}}"></radio>
+                        <text>{{item.name}}</text>
+                    </label>
+                </radio-group>
+            </view>
+            <view class="form-item"></view>
+            <view class="form-item" hidden="{{bindType!=1}}">
+                <view class="label">卡号</view>
+                <view class="field">
+                    <input bindblur="cardNumChange" class="input" type="text" value="{{cardNum}}"></input>
+                    <image bindtap="scanQrcode" class="scan-img" src="../../assets/imgs/scan-blue.png"></image>
+                </view>
+                <view class="tips" hidden="{{!cardTips}}">{{cardTips}}</view>
+            </view>
+            <view class="form-item" hidden="{{bindType!=1}}">
+                <view class="label">单位/学校名称</view>
+                <picker bindchange="bindPickerChange" range="{{cardList}}" rangeKey="deptName" value="{{index}}">
+                    <view class="picker">
+                        <view class="field">
+                            <text class="input">{{cardList[index].cardDesc}}</text>
+                            <image class="select_img" src="../../assets/imgs/select-right.png"></image>
+                        </view>
+                    </view>
+                </picker>
+            </view>
+            <view class="form-item" hidden="{{bindType==1}}">
+                <view class="label">会员/学生姓名</view>
+                <view class="field">
+                    <input bindblur="realNameChange" class="input" type="text" value="{{realName}}"></input>
+                </view>
+                <view class="tips" hidden="{{!realNameTips}}">{{realNameTips}}</view>
+            </view>
+            <view class="{{bindType==1?'form_hide':'form_show'}}">
+                <view class="label">卡号（选填）</view>
+                <view class="field">
+                    <input class="input" type="text" value="{{userCard}}"></input>
+                </view>
+            </view>
+            <view class="form-item" hidden="{{bindType==1}}">
+                <view class="label">单位/学校名称</view>
+                <picker bindchange="deptPickerChange" range="{{deptList}}" rangeKey="deptName" value="{{deptIndex}}">
+                    <view class="picker">
+                        <view class="field">
+                            <text class="input">{{deptList[deptIndex].deptName}}</text>
+                            <image class="select_img" src="../../assets/imgs/select-right.png"></image>
+                        </view>
+                    </view>
+                </picker>
+            </view>
+            <view class="form-item" hidden="{{bindType==1}}">
+                <view class="label">群组/班级</view>
+                <picker bindchange="groupsPickerChange" range="{{groupList}}" rangeKey="groupName" value="{{groupsIndex}}">
+                    <view class="picker">
+                        <view class="field">
+                            <text class="input">{{groupList[groupsIndex].groupName}}</text>
+                            <image class="select_img" src="../../assets/imgs/select-right.png"></image>
+                        </view>
+                    </view>
+                </picker>
+            </view>
+            <view bindtap="confirmBind" class="btn">确定</view>
+        </view>
+        <view class="bind" hidden="{{!confirmVisible}}">
+            <view class="bind-bg">
+                <view class="bind-content">
+                    <view class="bind-title">卡片确认</view>
+                    <view class="bind-tips">您本次添加的卡号为：</view>
+                    <view class="bind-card-no">{{cardList[index].cardNo}}</view>
+                    <view class="bind-tips">所属单位为：</view>
+                    <view class="bind-card-no">{{cardList[index].deptName}}</view>
+                    <view class="bind-tips2">请核对卡号和单位信息，该卡将只在【{{cardList[index].deptName}}】的设备上使用，关联到您在该单位下的云钱包！</view>
+                    <view class="bind-btn-wrap">
+                        <view bindtap="cancelBind" class="bind-btn">重输</view>
+                        <view class="bind-btn-line"></view>
+                        <view bindtap="bindCard" class="bind-btn bind-btn-blue">绑定</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

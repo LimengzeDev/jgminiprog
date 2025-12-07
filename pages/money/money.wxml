@@ -1,0 +1,43 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="money-title">
+            <text>钱包余额</text>
+        </view>
+        <view class="money-balance">
+            <image class="money-balance-bg" src="../../assets/imgs/balance-bg.png"></image>
+            <view class="money-balance-description">{{wallet.deptName}}</view>
+            <view class="money-balance-num">￥{{(wallet.chargeBalance*100+wallet.giftBalance*100)/100}}</view>
+            <view class="money-balance-num2">（其中：充值余额 {{util.toFixed(wallet.chargeBalance)}} {{wallet.giftBalance==0?'':'，赠送余额 '+util.toFixed(wallet.giftBalance)}}）</view>
+        </view>
+        <view class="flex-row money-wrap">
+            <view bindtap="moneySelect" class="flex-column select-item border-radius {{item.id==selectItem.id?'recharge-item-active':''}}" data-item="{{item}}" wx:for="{{payList}}" wx:key="this">
+                <view class="price-txt">{{util.toFixed(item.money)}} 元</view>
+                <view class="hit-txt">{{item.hitText?item.hitText:'金额'}}</view>
+            </view>
+        </view>
+        <view class="flex-row money-wrap">
+            <view bindtap="moneySelectChange" class="flex-column select-item {{item.id==selectItem.id?'recharge-item-active':''}}" data-item="{{item}}" wx:for="{{chargeList}}" wx:key="key">
+                <view class="price-txt">{{item.money>0?item.money+' 元':'...'}}</view>
+                <view class="hit-txt">{{item.hitText?item.hitText:'充值金额'}}</view>
+            </view>
+        </view>
+        <view class="form-item" hidden="{{!selectItem||selectItem.money>0}}">
+            <view class="label">请输入充值金额：</view>
+            <view class="field">
+                <input bindblur="moneyChange" class="input price-txt" value="{{inputMoney}}"></input>
+            </view>
+        </view>
+        <view class="tips"> {{moneyTips}}</view>
+        <view class="illustrate">
+            <view>充值说明</view>
+            <view>1.以上充值金额选项由运营商决定</view>
+            <view>2.您充值的金额将直接支付到运营商账户</view>
+            <view>3.如有疑问，请直接与运营商客服人员沟通<text wx:if="{{wallet.operatorPhone}}">：{{wallet.operatorPhone}}</text>
+            </view>
+        </view>
+        <button bindtap="chargeBtnHandle" class="btn recharge-btn" data-item="1">微信充值</button>
+    </view>
+</view>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<oauth bind:oauth="onOAuth"></oauth>
+<wxs module="util" src="../../utils/util.wxs" />

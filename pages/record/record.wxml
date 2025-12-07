@@ -1,0 +1,72 @@
+<view class="main-container flex-column container" wx:if="{{!offline}}">
+    <view class="flex-row tabbar">
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemConsume'?'tabitem-active':''}}" id="tabitemConsume">消费记录</text>
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemCharge'?'tabitem-active':''}}" id="tabitemCharge">充值记录</text>
+        <view animation="{{indicatorAnim}}" class="tabindicator" style="width: {{indicatorWidth}}px"></view>
+    </view>
+    <swiper bindchange="tabChange" class="scrollview-content" currentItemId="{{activeTabId}}">
+        <swiper-item class="swiper-item" itemId="tabitemConsume">
+            <view bindtap="showConsumeOperator" class="select-operator-btn">
+                <text class="select-operator-text">筛选</text>
+                <image class="select-operator-icon" src="../../assets/imgs/select-operator.png"></image>
+            </view>
+            <scroll-view bindscrolltolower="consumeListToBtom" class="tab-content tab-list" scrollY="true">
+                <view class="no-list-data" hidden="{{first||consumeList.length>0}}">
+                    <image class="no-list-bg" src="../../assets/imgs/record-empty.png"></image>
+                    <view class="no-list-description">你还没有交易记录呢</view>
+                    <view bindtap="toIndex" class="toIndex">去扫码消费</view>
+                </view>
+                <record-item data-type="consume" record="{{item}}" wx:for="{{consumeList}}" wx:key="id"></record-item>
+            </scroll-view>
+        </swiper-item>
+        <swiper-item class="swiper-item" itemId="tabitemCharge">
+            <view bindtap="showChargeOperator" class="select-operator-btn">
+                <text class="select-operator-text">筛选</text>
+                <image class="select-operator-icon" src="../../assets/imgs/select-operator.png"></image>
+            </view>
+            <scroll-view bindscrolltolower="chargeListToBtom" class="tab-content tab-list" scrollY="true">
+                <view class="no-list-data" hidden="{{first||chargeList.length>0}}">
+                    <image class="no-list-bg" src="../../assets/imgs/record-empty.png"></image>
+                    <view class="no-list-description">你还没有充值记录呢</view>
+                    <view bindtap="toCharge" class="toIndex">去充值</view>
+                </view>
+                <record-item data-type="charge" record="{{item}}" wx:for="{{chargeList}}" wx:key="index"></record-item>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+    <view class="operators" hidden="{{!consumeListPage.selecting}}">
+        <view class="operators-wrap">
+            <view bindtap="consumeSelectAll" class="operators-select-all">
+                <text class="operators-select-all-text">全选</text>
+                <view class="radio {{consumeListPage.isSelectedAll?'radio-selected':''}}"></view>
+            </view>
+            <view class="operators-content">
+                <view class="operators-item" wx:for="{{consumeListPage.operators}}" wx:key="index">
+                    <view bindtap="selectConsumeOperator" class="operators-item-header" data-id="{{item.deptId}}">
+                        <text>{{item.deptName}}</text>
+                        <view class="radio {{item.selected?'radio-selected':''}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="consumeFilterCommit" class="btn">确定</view>
+        </view>
+    </view>
+    <view class="operators" hidden="{{!chargeListPage.selecting}}">
+        <view class="operators-wrap">
+            <view bindtap="chargeSelectAll" class="operators-select-all">
+                <text class="operators-select-all-text">全选</text>
+                <view class="radio {{chargeListPage.isSelectedAll?'radio-selected':''}}"></view>
+            </view>
+            <view class="operators-content">
+                <view class="operators-item" wx:for="{{chargeListPage.operators}}" wx:key="index">
+                    <view bindtap="selectChargeOperator" class="operators-item-header" data-id="{{item.deptId}}">
+                        <text>{{item.deptName}}</text>
+                        <view class="radio {{item.selected?'radio-selected':''}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="chargeFilterCommit" class="btn">确定</view>
+        </view>
+    </view>
+</view>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>

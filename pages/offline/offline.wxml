@@ -1,0 +1,5 @@
+<view>
+    <image class="offline-img" src="../../assets/imgs/offline.png"></image>
+    <view class="offline-description">咦~好像木有网络了~</view>
+    <view bindtap="reload" class="offline-link">重新加载</view>
+</view>

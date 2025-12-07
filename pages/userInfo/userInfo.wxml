@@ -1,0 +1,91 @@
+<view class="page-userInfo">
+    <view class="page-userInfo-box">
+        <view class="page-userInfo-header">
+            <text> 完善个人资料 {{'【VIP'+userInfo.vipLevel+'】'}}</text>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>会员ID</text>
+                <text>{{userInfo.memId}}</text>
+            </view>
+            <text></text>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>头像</text>
+                <input disabled name="sex" placeholder="       点击用微信头像 ->" type="text" value=""></input>
+                <button bind:chooseavatar="onChooseAvatar" class="avatar-wrapper" openType="chooseAvatar">
+                    <image src="{{userInfo.avatar}}"></image>
+                </button>
+            </view>
+            <text></text>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>昵称</text>
+                <input bindinput="nicknameChange" confirmType="next" focus="{{focusOn==='nickname'}}" name="nickname" placeholder="点击用微信昵称" type="nickname" value="{{userInfo.nickname==='微信用户'?'':userInfo.nickname}}"></input>
+            </view>
+            <image bindtap="editFocus" class="select_img" data-fieldname="nickname" src="../../assets/imgs/user-edit.png"></image>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>
+          手机号
+        </text>
+                <input disabled type="text" value="{{userInfo.mobile}}"></input>
+            </view>
+            <button bindgetphonenumber="handleGetPhoneNumber" openType="getPhoneNumber" plain="true" size="30">
+                <image class="select_img" src="../../assets/imgs/select-right.png"></image>
+            </button>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>性别</text>
+                <input disabled bindtap="openSexModuleShow" confirmType="next" name="sex" placeholder="请选择性别" type="text" value="{{userInfo.sex=='0'?'男':userInfo.sex=='1'?'女':''}}"></input>
+            </view>
+            <image bindtap="openSexModuleShow" class="select_img" src="../../assets/imgs/select-right.png"></image>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>真实姓名</text>
+                <input bindinput="realNameChange" confirmType="next" focus="{{focusOn==='realName'}}" name="realName" placeholder="请输入姓名" type="text" value="{{userInfo.realName}}"></input>
+            </view>
+            <image bindtap="editFocus" class="select_img" data-fieldname="realName" src="../../assets/imgs/user-edit.png"></image>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>
+          入学年份
+        </text>
+                <input disabled bindtap="openYearModuleShow" confirmType="next" name="enterYear" placeholder="请选择入学年份" type="text" value="{{userInfo.enterYear}}"></input>
+            </view>
+            <image bindtap="openYearModuleShow" class="select_img" src="../../assets/imgs/select-right.png"></image>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>班级/群组</text>
+                <input bindinput="groupsChange" confirmType="next" focus="{{focusOn==='groups'}}" name="groups" placeholder="请输入班级或群组" type="text" value="{{userInfo.groups}}"></input>
+            </view>
+            <image bindtap="editFocus" class="select_img" data-fieldname="groups" src="../../assets/imgs/user-edit.png"></image>
+        </view>
+        <view class="page-userInfo-item">
+            <view>
+                <text>宿舍/地点</text>
+                <input bindinput="addressChange" confirmType="next" focus="{{focusOn==='address'}}" name="address" placeholder="请输宿舍/地点" type="text" value="{{userInfo.address}}"></input>
+            </view>
+            <image bindtap="editFocus" class="select_img" data-fieldname="address" src="../../assets/imgs/user-edit.png"></image>
+        </view>
+        <van-button bindtap="handleSaveUserInfoClick" type="{{isModify?'info':'default'}}">{{isModify?'保存':'返回'}}</van-button>
+        <view class="page-userInfo-showModule-sex" wx:if="{{sexModuleShow}}">
+            <view class="page-userInfo-showModule-sex-box">
+                <van-picker showToolbar bind:cancel="cancelSexModuleShow" bind:confirm="confirmSexModuleShow" columns="{{sexAry}}" title="性别"></van-picker>
+            </view>
+        </view>
+        <view class="page-userInfo-showModule-sex" wx:if="{{yearModuleShow}}">
+            <view class="page-userInfo-showModule-sex-box">
+                <van-picker showToolbar bind:cancel="cancelYearModuleShow" bind:confirm="confirmYearModuleShow" columns="{{yearsAry}}" title="年限"></van-picker>
+            </view>
+        </view>
+    </view>
+</view>
+<oauth bind:oauth="onOAuth" id="OAuth"></oauth>

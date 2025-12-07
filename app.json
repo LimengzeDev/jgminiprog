@@ -1,0 +1,51 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/record/record",
+        "pages/consume/consume",
+        "pages/orderpay/orderpay",
+        "pages/money/money",
+        "pages/auth/auth",
+        "pages/mine/mine",
+        "pages/person/person",
+        "pages/success/success",
+        "pages/offline/offline",
+        "pages/card/card",
+        "pages/card/add",
+        "pages/card/edit",
+        "pages/feedback/feedback",
+        "pages/feedback/refund",
+        "pages/feedback/success",
+        "pages/qa/qa",
+        "pages/webview/webview",
+        "pages/userInfo/userInfo",
+        "pages/login/login",
+        "pages/repair/repair",
+        "pages/repair/success",
+        "pages/repair/repair-detail"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarTextStyle": "white",
+        "navigationBarBackgroundColor": "#138bff",
+        "enablePullDownRefresh": false
+    },
+    "networkTimeout": {
+        "request": 10000
+    },
+    "debug": true
+}s": {
+        "offline": "/pages/offline/offline",
+        "van-button": "./miniprogram_npm/@vant/weapp/button/index",
+        "van-picker": "./miniprogram_npm/@vant/weapp/picker/index",
+        "van-toast": "./miniprogram_npm/@vant/weapp/toast/index",
+        "van-dialog": "./miniprogram_npm/@vant/weapp/dialog/index",
+        "van-switch": "./miniprogram_npm/@vant/weapp/switch/index",
+        "van-radio": "./miniprogram_npm/@vant/weapp/radio/index",
+        "van-radio-group": "./miniprogram_npm/@vant/weapp/radio-group/index",
+        "van-notice-bar": "./miniprogram_npm/@vant/weapp/notice-bar/index"
+    },
+    "sitemapLocation": "sitemap.json",
+    "debug": true,
+    "cloudfunctionRoot": "./cloudfunctions/"
+}

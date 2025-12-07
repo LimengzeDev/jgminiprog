@@ -1,0 +1,5 @@
+<view class="viewport">
+    <scroll-view class="qa-container" scrollY="{{true}}">
+        <qa-item record="{{item}}" wx:for="{{qaList}}"></qa-item>
+    </scroll-view>
+</view>

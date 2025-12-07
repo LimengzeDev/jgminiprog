@@ -1,0 +1,33 @@
+<view class="container">
+    <view class="edit-form border-radius">
+        <view class="edit-avator"></view>
+        <view class="form-line">
+            <label class="form-label">账号</label>
+            <input autoFocus="true" bindinput="usernameChange" class="form-control" confirmType="next" name="username" placeholder="请输入用户名或手机号" type="text" value="{{username}}"></input>
+        </view>
+        <view class="form-line">
+            <label class="form-label">密码</label>
+            <input bindinput="passwordChange" class="form-control" confirmType="next" name="password" password="true" placeholder="请输入密码" type="text" value="{{password}}"></input>
+        </view>
+        <view class="form-line" hidden="{{!userInfo.isRegister}}">
+            <label class="form-label">密码确认</label>
+            <input bindinput="passwordChange2" class="form-control" confirmType="next" name="password2" password="true" placeholder="请再次输入密码" type="text" value="{{password2}}"></input>
+        </view>
+        <view class="form-btn">
+            <van-button bindtap="handleLoginClick" type="info">{{userInfo.isRegister?'注册':'登录'}}</van-button>
+        </view>
+        <view class="form-btn" hidden="{{userInfo.isRegister}}">
+            <van-button bindtap="handleWechatClick" type="primary">微信授权登录</van-button>
+        </view>
+        <view class="form-btn" hidden="{{userInfo.isRegister}}">
+            <van-button hairline plain bindtap="handleToRegisterClick" type="warning">没有账号，去注册</van-button>
+        </view>
+        <view class="form-btn" hidden="{{!userInfo.isRegister}}">
+            <van-button hairline plain bindtap="handleToLoginClick" type="primary">已有账号，直接登录</van-button>
+        </view>
+        <view class="form-btn" hidden="{{!userInfo.isRegister}}">
+            <van-button hairline plain bindtap="handleNoRegisterClick" type="warning">不注册,直接使用</van-button>
+        </view>
+    </view>
+</view>
+<oauth bind:oauth="onOAuth" id="OAuth"></oauth>

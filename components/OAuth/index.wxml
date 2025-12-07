@@ -1,0 +1,5 @@
+<view class="master" wx:if="{{(showGetUserInfo||showGetUserPhone||showToUserInfo)&&model==1}}">
+    <button catchtap="handleGetUserProfile" class="btn-phone" wx:if="{{showGetUserInfo}}">微信登录</button>
+    <button bindgetphonenumber="handleGetPhoneNumber" catchtap="" class="btn-phone" openType="getPhoneNumber" wx:if="{{showGetUserPhone}}">绑定手机</button>
+    <button catchtap="handleToUserInfo" class="btn-phone" wx:if="{{showToUserInfo}}">完善用户信息</button>
+</view>

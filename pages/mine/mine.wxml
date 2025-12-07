@@ -1,0 +1,18 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="mine-title">
+            <text>我的账户</text>
+        </view>
+        <view class="mine-operator">
+            <view class="mine-empty" wx:if="{{walletList.length===0}}">
+                <image class="mine-empty-img" src="../../assets/imgs/mine-empty.png"></image>
+                <text class="mine-empty-description">账户记录为空，您还没有任何使用记录</text>
+                <text bindtap="toIndex" class="mine-empty-link">返回主页</text>
+            </view>
+            <mine-item bind:reloadEvent="reload" record="{{item}}" wx:for="{{walletList}}" wx:key="walletId"></mine-item>
+        </view>
+    </view>
+</view>
+<van-dialog id="van-dialog"></van-dialog>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<oauth bind:oauth="onOAuth"></oauth>

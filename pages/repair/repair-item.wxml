@@ -1,0 +1,34 @@
+<view class="record-item">
+    <view class="record-item-header">
+        <view class="record-item-header-wrap">
+            <text class="record-item-title">{{title}}</text>
+            <text class="record-item-price">{{status=='2'?evaluationStatus:status}}</text>
+        </view>
+        <view class="record-item-header-wrap">
+            <text class="record-item-no">报修问题: {{faultType}}</text>
+        </view>
+    </view>
+    <view class="record-item-body">
+        <view class="record-item-expanding" hidden="{{!isExpand}}">
+            <view class="record-item-expanding-item" hidden="{{item.hidden}}" wx:for="{{list}}" wx:key="key">
+                <text class="record-item-expanding-item-key">{{item.key}}</text>
+                <view class="record-item-expanding-item-value">
+                    <view wx:if="{{item.key!='评价'}}">{{item.val}}</view>
+                    <image class="star" src="{{val.id>starId?src:src1}}" wx:if="{{item.key=='评价'}}" wx:for="{{imgs}}" wx:for-item="val" wx:key="id"></image>
+                </view>
+            </view>
+            <view bindtap="detailConfirm" class="feeback-btn" data-id="{{id}}">查看详情</view>
+            <view bindtap="collapse" class="record-item-expanding-icon-wrap">
+                <view class="record-item-expanding-icon"></view>
+            </view>
+        </view>
+        <view class="record-item-collapsed" hidden="{{isExpand}}">
+            <view bindtap="expand" class="record-item-collapsed-item">
+                <text class="record-item-collapsed-item-date">{{createTime}}</text>
+                <text class="record-item-collapsed-item-status">{{status}}</text>
+                <view class="record-item-collapsed-item-icon"></view>
+            </view>
+        </view>
+    </view>
+</view>
+<wxs module="util" src="../../utils/util.wxs" />

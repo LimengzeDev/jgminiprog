@@ -1,0 +1,28 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="title">
+            <text>卡片修改</text>
+        </view>
+        <view class="form">
+            <view class="form-item">
+                <view class="label">卡号</view>
+                <view class="displayfield">{{cardNo}}</view>
+            </view>
+            <view class="form-item">
+                <view class="label">运营商名称</view>
+                <view class="displayfield">{{deptName}}</view>
+            </view>
+            <view class="form-item">
+                <view class="label">卡片类型</view>
+                <view class="displayfield">{{useWayText}}</view>
+            </view>
+            <view class="form-item">
+                <view class="label">备注</view>
+                <view class="field">
+                    <input bindblur="remarkChange" class="input" value="{{remark}}"></input>
+                </view>
+            </view>
+            <view bindtap="edit" class="btn">确定</view>
+        </view>
+    </view>
+</view>

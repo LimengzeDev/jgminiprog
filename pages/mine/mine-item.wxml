@@ -1,0 +1,28 @@
+<view class="mine-item">
+    <view class="mine-item-title">
+        <text>云钱包ID：{{record.walletId}} （{{record.deptName}}）</text>
+        <text bindtap="delAccountClick" data-record="{{record}}"> x</text>
+    </view>
+    <view class="mine-item-body">
+        <view>
+            <view class="mine-item-wrap">
+                <text class="mine-item-body-label">账户余额：</text>
+                <text class="mine-item-body-price">{{util.toFixed(record.chargeBalance+record.giftBalance)}}</text>
+            </view>
+            <view class="mine-item-wrap">
+                <text class="mine-item-body-desc">其中：充值余额 {{util.toFixed(record.chargeBalance)}} {{record.giftBalance==0?'':'，赠送余额 '+util.toFixed(record.giftBalance)}}</text>
+            </view>
+            <view class="mine-item-wrap" wx:if="{{record.frozeMoney>0}}">
+                <text class="mine-item-body-desc2">( 进行中 {{util.toFixed(record.frozeMoney)}} )</text>
+            </view>
+            <view class="mine-item-wrap" wx:if="{{record.operatorPhone}}">
+                <text class="mine-item-body-desc2">联系运营商客服电话：{{record.operatorPhone}}</text>
+            </view>
+        </view>
+        <view style="display: flex; flex-wrap: wrap;width: 200rpx;position: relative;">
+            <button bindtap="toMoney" class="mine-item-body-btn" data-record="{{record}}">去充值</button>
+            <button bindtap="toRefund" class="refund-btn" disabled="{{util.toFixed(record.chargeBalance+record.giftBalance)<=0}}" wx:if="{{record.showRefund!=0}}">毕业退款</button>
+        </view>
+    </view>
+</view>
+<wxs module="util" src="../../utils/util.wxs" />

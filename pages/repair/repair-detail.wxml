@@ -1,0 +1,84 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="mine-title">
+            <text>报修详情</text>
+        </view>
+        <view class="form">
+            <view class="container">
+                <view class="left-container">
+                    <text class="dev-text">{{repairDetail.prodName+'/'+repairDetail.devNo}}</text>
+                </view>
+                <view class="right-container">
+                    <text class="status-text">{{status}}</text>
+                </view>
+            </view>
+            <view class="form-item">
+                <text class="form-label">报修时间：</text>
+                <text class="form-value">{{repairDetail.createTime}}</text>
+            </view>
+            <view class="form-item">
+                <text class="form-label">联系电话：</text>
+                <text class="form-value">{{repairDetail.mobile}}</text>
+            </view>
+            <view class="form-item">
+                <text class="form-label">报修问题：</text>
+                <text class="form-value">{{faultType}}</text>
+            </view>
+            <view class="form-item" wx:if="{{orderCode!=null&&orderCode!=''}}">
+                <text class="form-label">订单编号：</text>
+                <text class="form-value">{{orderCode}}</text>
+            </view>
+            <view class="form-item" wx:if="{{deviceAddress!=null&&deviceAddress!=''}}">
+                <text class="form-label">设备位置：</text>
+                <text class="form-value">{{deviceAddress}}</text>
+            </view>
+            <view class="repair-record" wx:if="{{image1||image2}}">报修问题附图</view>
+            <view class="form-item">
+                <view>
+                    <image bindtap="preview" data-src="{{image1}}" mode="aspectFit" src="{{image1}}" style="width: 150px; height: 150px; background-color: #eeeeee;margin-right: 50rpx;" wx:if="{{image1}}"></image>
+                    <image bindtap="preview" data-src="{{image2}}" mode="aspectFit" src="{{image2}}" style="width: 150px; height: 150px; background-color: #eeeeee;" wx:if="{{image2}}"></image>
+                </view>
+            </view>
+            <view class="repair-record" wx:if="{{repairDetail.status!='0'}}">维修记录</view>
+            <view wx:if="{{repairDetail.status!='0'}}">
+                <view class="form-item">
+                    <text class="form-label">维修师傅：</text>
+                    <text class="form-value">{{repairDetail.maintenanceBy}}</text>
+                </view>
+                <view class="form-item">
+                    <text class="form-label">联系电话：</text>
+                    <text class="form-value">{{repairDetail.maintenanceMobile}}</text>
+                </view>
+                <view class="form-item">
+                    <text class="form-label">维修描述：</text>
+                    <text class="form-value">{{repairDetail.maintenanceContent}}</text>
+                </view>
+            </view>
+            <view class="no-list-data" hidden="{{repairDetail.status!='0'&&repairDetail.status!='1'}}">
+                <image class="no-list-bg" src="../../assets/imgs/record-empty.png"></image>
+                <view class="no-list-description">师傅正在抓紧维修，请耐心等待！</view>
+            </view>
+            <view class="repair-record" wx:if="{{repairDetail.pictures1||repairDetail.pictures2}}">维修完成附图</view>
+            <view class="form-item">
+                <view>
+                    <image bindtap="preview" data-src="{{ossUrl+repairDetail.pictures1}}" mode="aspectFit" src="{{ossUrl+repairDetail.pictures1}}" style="width: 150px; height: 150px; background-color: #eeeeee;margin-right: 50rpx;" wx:if="{{repairDetail.pictures1}}"></image>
+                    <image bindtap="preview" data-src="{{ossUrl+repairDetail.pictures2}}" mode="aspectFit" src="{{ossUrl+repairDetail.pictures2}}" style="width: 150px; height: 150px; background-color: #eeeeee;" wx:if="{{repairDetail.pictures2}}"></image>
+                </view>
+            </view>
+            <view class="repair-record" wx:if="{{repairDetail.status=='2'}}">评价</view>
+            <view class="form-item" wx:if="{{repairDetail.status=='2'}}">
+                <view>
+                    <text class="form-label">评分：</text>
+                    <image bindtap="handleImageTap" class="star" data-id="{{val.id}}" src="{{val.id>starId?src:src1}}" wx:for="{{imgs}}" wx:for-item="val" wx:key="id"></image>
+                </view>
+            </view>
+            <view class="form-item" wx:if="{{repairDetail.status=='2'}}">
+                <textarea bindblur="setContent" class="textarea" placeholder="您可根据维修情况，等方面做出评价或建议" placeholderClass="textarea-placeholder" value="{{evaluationContent}}"></textarea>
+            </view>
+            <view bindtap="submitForm" class="btn top40" style="margin-bottom: 100rpx;" wx:if="{{repairDetail.status=='2'&&repairDetail.evaluation==null}}">提交</view>
+        </view>
+    </view>
+</view>
+<van-dialog id="van-dialog"></van-dialog>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<oauth bind:oauth="onOAuth"></oauth>

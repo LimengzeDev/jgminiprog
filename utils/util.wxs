@@ -1,0 +1,31 @@
+var toFixed = (function(num, n) {
+    n = undefined === n ? 2 : n;
+    return (num.toFixed(n))
+});
+var handleTime = (function(time) {
+    function dataHandle(data) {
+        if (("" + data).length == '1') {
+            return ("0" + data)
+        } else {
+            return (data)
+        }
+    };
+    var d = getDate(time);
+    var year = d.getFullYear();
+    var month = dataHandle(d.getMonth() + 1);
+    var date = dataHandle(d.getDate());
+    var hour = dataHandle(d.getHours());
+    var minute = dataHandle(d.getMinutes());
+    var second = dataHandle(d.getSeconds());
+    var temp = year + "-" + month + "-" + date;
+    return (temp)
+});
+
+function indexOf(array, value) {
+    return (array.indexOf(value))
+};
+module.exports = ({
+    toFixed: toFixed,
+    handleTime: handleTime,
+    indexOf: indexOf,
+});

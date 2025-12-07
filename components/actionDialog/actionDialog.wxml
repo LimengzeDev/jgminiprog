@@ -1,0 +1,5 @@
+<view animation="{{fadeIn}}" bindtap="overlayTap" class="action-dialog-overlay" hidden="{{!showDialog}}">
+    <view animation="{{slideup}}" catchtap="contentTap" class="action-content" style="height: {{height}}; transform: translate3d(0, 100%, 0)">
+        <slot></slot>
+    </view>
+</view>

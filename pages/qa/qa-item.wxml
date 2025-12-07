@@ -1,0 +1,10 @@
+<view class="qa-item">
+    <view class="qa-q">
+        <text class="qa-label-q">Q</text>
+        <text class="qa-text-q">{{record.q}}</text>
+    </view>
+    <view class="qa-a">
+        <text class="qa-label-a">A</text>
+        <text class="qa-text-a">{{record.a}}</text>
+    </view>
+</view>

@@ -1,0 +1,50 @@
+<view class="index-header">
+    <view class="index-header-swiper">
+        <view class="page-body">
+            <view class="page-section page-section-spacing swiper">
+                <swiper autoplay="{{autoplay}}" duration="{{duration}}" indicatorDots="{{indicatorDots}}" indicatorActiveColor="gray" interval="{{interval}}">
+                    <swiper-item wx:for="{{swiperBck}}" wx:key="*this">
+                        <image referrer="no-referrer" src="{{item.image}}" style="width:100%; height:100%" vIf="!item.url"></image>
+                        <image bindtap="jumpPanelEventClick" data-url="{{item.url}}" src="{{item.image}}" style="width:100%; height:100%" vIf="item.url"></image>
+                    </swiper-item>
+                </swiper>
+            </view>
+        </view>
+    </view>
+    <view class="index-info-box">
+        <view bindtap="gotoInfoPanelClickEvent" class="index-info">
+            <view class="index-avatar">
+                <image class="index-avatar-img" mode="cover" src="{{userInfo.avatar}}"></image>
+            </view>
+            <view class="index-info-warp">
+                <button bindgetuserinfo="getUserInfo" class="auth-btn" hidden="{{isLogin}}" openType="getUserInfo">登录 / 注册</button>
+                <view class="index-info-username" hidden="{{!isLogin}}">{{userInfo.nickname}} </view>
+                <view class="projectName">{{userInfo.deptName?userInfo.deptName:'精格云精灵'}}</view>
+                <view class="index-info-id" hidden="{{!userInfo||!userInfo.memId}}">会员ID: {{userInfo.memId}} </view>
+            </view>
+        </view>
+        <view bindtap="deviceRepairClickEvent" class="index-device-repair">设备报修</view>
+        <view bindtap="gotoInfoPanelClickEvent" class="index-header-button">我的信息</view>
+    </view>
+</view>
+<view class="notice-bar" wx:if="{{userInfo.operatorPhone}}">
+    <van-notice-bar scrollable leftIcon="volume-o" speed="30" text="通知：如遇设备故障问题，退款问题，订单交易问题等，可以联系学校运营商处理，客服电话：{{userInfo.operatorPhone}}"></van-notice-bar>
+</view>
+<view class="index-body">
+    <view class="index-button-group">
+        <navigator class="index-button-group-item" hoverClass="none" url="{{item.url}}" wx:for="{{menus}}" wx:key="name">
+            <image class="index-button-group-item-img" src="{{'../../assets/imgs/'+item.img+'.png'}}"></image>
+            <text>{{item.name}}</text>
+        </navigator>
+    </view>
+    <view class="index-scan-container">
+        <view class="index-scan-wrap">
+            <view bindtap="scanQrcode" class="index-scan-btn">
+                <image class="index-scan-img" src="../../assets/imgs/scan-white.png"></image>
+            </view>
+            <view class="index-scan-description">扫码消费</view>
+        </view>
+    </view>
+</view>
+<van-dialog id="van-dialog"></van-dialog>
+<oauth bind:oauth="onOAuth" id="OAuth"></oauth>

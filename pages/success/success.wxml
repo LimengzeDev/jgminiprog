@@ -1,0 +1,9 @@
+<view class="pay-success-wrap">
+    <image class="pay-success-bg-img" src="../../assets/imgs/success.png"></image>
+    <text class="success-txt">{{keyword}}成功</text>
+    <text class="pay-money" hidden="{{hideMoney}}">{{money}}元</text>
+    <text class="giveMoney" hidden="{{!gift}}">(包含赠送金额{{gift}}元)</text>
+</view>
+<view class="bottom-wrap">
+    <view bindtap="handleGo" class="btn btn-success">完成</view>
+</view>

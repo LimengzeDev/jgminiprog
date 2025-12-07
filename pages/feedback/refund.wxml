@@ -1,0 +1,37 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="flex-row tabbar">
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemrefund'?'tabitem-active':''}}" id="tabitemrefund">退款申请</text>
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemrefundLog'?'tabitem-active':''}}" id="tabitemrefundLog">我的申请单</text>
+        <view animation="{{indicatorAnim}}" class="tabindicator" style="width: {{indicatorWidth}}px"></view>
+    </view>
+    <swiper bindchange="tabChange" class="scrollview-content" currentItemId="{{activeTabId}}">
+        <swiper-item class="swiper-item" itemId="tabitemrefund">
+            <view class="title">
+                <text>退款申请</text>
+            </view>
+            <view class="form">
+                <view class="form-item" wx:if="{{refundType==1}}">
+                    <radio-group>
+                        <text class="radio-text required">毕业退款</text>
+                        <radio checked color="#74bfe7" name="options" style="transform:scale(0.8);" value="毕业退款"></radio>
+                    </radio-group>
+                </view>
+                <view class="form-item">
+                    <view class="label required">退款原因</view>
+                    <view class="displayfield">
+                        <textarea bindblur="setContent" class="textarea" placeholder="请输入退款原因" placeholderClass="textarea-placeholder"></textarea>
+                    </view>
+                    <view class="tips" hidden="{{!contentTips}}">{{contentTips}}</view>
+                </view>
+                <view bindtap="submit" class="btn top40">确定</view>
+            </view>
+        </swiper-item>
+        <swiper-item class="swiper-item" itemId="tabitemrefundLog">
+            <scroll-view bindscrolltolower="refundListToBtom" class="tab-content tab-list" scrollY="true">
+                <refund-item data-type="refundLog" refund="{{item}}" wx:for="{{refundList}}" wx:key="id"></refund-item>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+</view>
+<van-toast id="van-toast"></van-toast>
+<oauth bind:oauth="onOAuth"></oauth>

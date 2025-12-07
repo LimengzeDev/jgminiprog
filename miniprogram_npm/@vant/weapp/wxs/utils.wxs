@@ -1,0 +1,8 @@
+var bem = require('p_./miniprogram_npm/@vant/weapp/wxs/bem.wxs')();
+var memoize = require('p_./miniprogram_npm/@vant/weapp/wxs/memoize.wxs')();
+var addUnit = require('p_./miniprogram_npm/@vant/weapp/wxs/add-unit.wxs')();
+module.exports = ({
+    bem: memoize(bem),
+    memoize: memoize,
+    addUnit: addUnit,
+});

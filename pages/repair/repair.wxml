@@ -1,0 +1,115 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="flex-row tabbar">
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemRepair'?'tabitem-active':''}}" id="tabitemRepair">报修填写</text>
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemRepairLog'?'tabitem-active':''}}" id="tabitemRepairLog">报修历史</text>
+        <view animation="{{indicatorAnim}}" class="tabindicator" style="width: {{indicatorWidth}}px"></view>
+    </view>
+    <swiper bindchange="tabChange" class="scrollview-content" currentItemId="{{activeTabId}}">
+        <swiper-item class="swiper-item" itemId="tabitemRepair">
+            <view class="main-container">
+                <view class="title">
+                    <text>报修填写</text>
+                    <view wx:if="{{operatorPhone}}">
+                        <text class="repair-operator-phone">运营商客服电话：{{operatorPhone}}</text>
+                    </view>
+                </view>
+                <scroll-view scrollY="{{true}}" style="height: 100vh;">
+                    <view class="form">
+                        <view class="form-item">
+                            <view class="label required">设备号</view>
+                            <view class="field">
+                                <input bindblur="setTerminal" class="input" value="{{terminalId}}"></input>
+                                <image bindtap="scanQrcode" class="scan-img" src="../../assets/imgs/scan-blue.png"></image>
+                            </view>
+                            <view class="tips" hidden="{{!terminalTips}}">{{terminalTips}}</view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label required">联系方式</view>
+                            <view class="field">
+                                <input bindblur="setContact" class="input"></input>
+                            </view>
+                            <view class="tips" hidden="{{!phoneTips}}">{{phoneTips}}</view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label">订单编号(选填)</view>
+                            <view class="field">
+                                <input bindblur="setOrderCode" class="input"></input>
+                            </view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label required">设备位置</view>
+                            <view class="field">
+                                <input bindblur="setDeviceAddress" class="input"></input>
+                            </view>
+                            <view class="tips" hidden="{{!deviceAddressTips}}">{{deviceAddressTips}}</view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label required" style="padding-bottom: 20rpx;">报修选项</view>
+                            <view class="checkbox-container">
+                                <checkbox-group bindchange="selectedList" class="checkbox-group">
+                                    <view class="checkbox-item" wx:for="{{faultTypeData}}" wx:key="index">
+                                        <checkbox checked="{{item.checked}}" value="{{item.dictValue}}"></checkbox>
+                                        <text class="checkbox-text">{{item.dictLabel}}</text>
+                                    </view>
+                                </checkbox-group>
+                            </view>
+                            <view class="tips" hidden="{{!faultTypeTips}}">{{faultTypeTips}}</view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label">备注</view>
+                            <view class="displayfield">
+                                <textarea bindblur="setContent" class="textarea" placeholder="请输入报修内容，如果有订单号，请务必加上相关订单号（方便退单处理）" placeholderClass="textarea-placeholder"></textarea>
+                            </view>
+                        </view>
+                        <view class="form-item">
+                            <view class="label">附图(最多3张)</view>
+                            <view class="upload">
+                                <view class="upload-item" wx:for="{{imgs}}" wx:key="index">
+                                    <image bindtap="deleteImg" class="btn-delete" data-index="{{index}}" src="../../assets/imgs/delete.png"></image>
+                                    <image class="upload-img" src="{{item}}"></image>
+                                </view>
+                                <view bindtap="chooseImg" class="upload-btn" hidden="{{imgs.length===3}}">
+                                    <image class="upload-img" mode="aspectFit" src="../../assets/imgs/upload.png"></image>
+                                </view>
+                            </view>
+                        </view>
+                        <view bindtap="submit" class="btn top40" style="margin-bottom: 100rpx;">确定</view>
+                    </view>
+                </scroll-view>
+            </view>
+        </swiper-item>
+        <swiper-item class="swiper-item" itemId="tabitemRepairLog">
+            <view bindtap="showRepairOperator" class="select-operator-btn">
+                <text class="select-operator-text">筛选</text>
+                <image class="select-operator-icon" src="../../assets/imgs/select-operator.png"></image>
+            </view>
+            <scroll-view bindscrolltolower="repairListToBtom" class="tab-content tab-list" scrollY="true">
+                <view class="no-list-data" hidden="{{first||repairList.length>0}}">
+                    <image class="no-list-bg" src="../../assets/imgs/record-empty.png"></image>
+                    <view class="no-list-description">你还没有报修记录呢</view>
+                    <view bindtap="toIndex" class="toIndex">去报修</view>
+                </view>
+                <repair-item data-type="repair" faultTypeData="{{faultTypeData}}" record="{{item}}" wx:for="{{repairList}}" wx:key="id"></repair-item>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+    <view class="operators" hidden="{{!repairListPage.selecting}}">
+        <view class="operators-wrap">
+            <view bindtap="repairSelectAll" class="operators-select-all">
+                <text class="operators-select-all-text">全选</text>
+                <view class="radio {{repairListPage.isSelectedAll?'radio-selected':''}}"></view>
+            </view>
+            <view class="operators-content">
+                <view class="operators-item" wx:for="{{repairListPage.operators}}" wx:key="index">
+                    <view bindtap="selectRepairOperator" class="operators-item-header" data-id="{{item.deptId}}">
+                        <text>{{item.deptName}}</text>
+                        <view class="radio {{item.selected?'radio-selected':''}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="repairFilterCommit" class="btn">确定</view>
+        </view>
+    </view>
+</view>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<oauth bind:oauth="onOAuth"></oauth>

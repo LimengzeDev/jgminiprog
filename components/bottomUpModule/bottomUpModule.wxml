@@ -1,0 +1,8 @@
+<view>
+    <view bindtap="closeModule"> 确定 </view>
+    <picker-view bindchange="bindChange2" indicatorStyle="height: 50px;" style="width: 100%; height: 300px;" value="{{value}}">
+        <picker-view-column>
+            <view style="line-height: 50px" wx:for="{{sex}}">{{item}}</view>
+        </picker-view-column>
+    </picker-view>
+</view>

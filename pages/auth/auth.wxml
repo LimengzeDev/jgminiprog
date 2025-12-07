@@ -1,0 +1,7 @@
+<view class="container flex-column">
+    <view class="icon-wrap flex-column flex-one">
+        <image src="/assets/imgs/logo.png"></image>
+    </view>
+    <button bindgetuserinfo="getUserInfo" class="authbtn" openType="getUserInfo">微信用户授权登录</button>
+    <view class="auth-wave"></view>
+</view>

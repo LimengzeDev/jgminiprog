@@ -1,0 +1,72 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="flex-row tabbar">
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemfeedback'?'tabitem-active':''}}" id="tabitemfeedback">反馈填写</text>
+        <text bindtap="tabclick" class="tabitem {{activeTabId=='tabitemfeedbackLog'?'tabitem-active':''}}" id="tabitemfeedbackLog">反馈历史</text>
+        <view animation="{{indicatorAnim}}" class="tabindicator" style="width: {{indicatorWidth}}px"></view>
+    </view>
+    <swiper bindchange="tabChange" class="scrollview-content" currentItemId="{{activeTabId}}">
+        <swiper-item class="swiper-item" itemId="tabitemfeedback">
+            <view class="main-container">
+                <view class="title">
+                    <text>反馈填写</text>
+                    <view wx:if="{{operatorPhone}}">
+                        <text class="feedback-operator-phone">运营商客服电话：{{operatorPhone}}</text>
+                    </view>
+                </view>
+                <view class="form">
+                    <view class="form-item">
+                        <view class="label required">设备号</view>
+                        <view class="field">
+                            <input bindblur="setTerminal" class="input" value="{{terminalId}}"></input>
+                            <image bindtap="scanQrcode" class="scan-img" src="../../assets/imgs/scan-blue.png"></image>
+                        </view>
+                        <view class="tips" hidden="{{!terminalTips}}">{{terminalTips}}</view>
+                    </view>
+                    <view class="form-item">
+                        <view class="label">订单编号(选填)</view>
+                        <view class="field">
+                            <input bindblur="setOrderCode" class="input" value="{{orderCode}}"></input>
+                        </view>
+                        <view class="tips"></view>
+                    </view>
+                    <view class="form-item">
+                        <view class="label required">联系方式</view>
+                        <view class="field">
+                            <input bindblur="setContact" class="input"></input>
+                        </view>
+                        <view class="tips" hidden="{{!phoneTips}}">{{phoneTips}}</view>
+                    </view>
+                    <view class="form-item">
+                        <view class="label required">反馈内容</view>
+                        <view class="displayfield">
+                            <textarea bindblur="setContent" class="textarea" placeholder="请输入反馈内容，如果有订单号，请务必加上相关订单号（方便退单处理）" placeholderClass="textarea-placeholder"></textarea>
+                        </view>
+                        <view class="tips" hidden="{{!contentTips}}">{{contentTips}}</view>
+                    </view>
+                    <view class="form-item">
+                        <view class="label">附图(最多3张)</view>
+                        <view class="upload">
+                            <view class="upload-item" wx:for="{{imgs}}" wx:key="index">
+                                <image bindtap="deleteImg" class="btn-delete" data-index="{{index}}" src="../../assets/imgs/delete.png"></image>
+                                <image class="upload-img" src="{{item}}"></image>
+                            </view>
+                            <view bindtap="chooseImg" class="upload-btn" hidden="{{imgs.length===3}}">
+                                <image class="upload-img" mode="aspectFit" src="../../assets/imgs/upload.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="submit" class="btn top40">确定</view>
+                </view>
+                <view class="progress">
+                    <view class="bar" style="width: {{progress}}%"></view>
+                </view>
+            </view>
+        </swiper-item>
+        <swiper-item class="swiper-item" itemId="tabitemfeedbackLog">
+            <scroll-view bindscrolltolower="feedbackListToBtom" class="tab-content tab-list" scrollY="true">
+                <feedback-item data-type="feedbackLog" feedback="{{item}}" wx:for="{{feedbackList}}" wx:key="id"></feedback-item>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+</view>
+<oauth bind:oauth="onOAuth"></oauth>

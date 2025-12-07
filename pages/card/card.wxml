@@ -1,0 +1,103 @@
+<view class="viewport" wx:if="{{!offline}}">
+    <view class="main-container">
+        <view class="title">
+            <text>卡片管理</text>
+            <view bindtap="addCard" class="btn-add">+</view>
+        </view>
+        <view class="card">
+            <view class="card-item" wx:for="{{list}}" wx:key="id">
+                <view>
+                    <text class="card-symbol">{{item.deptName}}</text>
+                </view>
+                <view>
+                    <text class="card-no">卡号：{{item.cardNo}}</text>
+                    <text class="card-operator"> ({{item.useWayText}} )</text>
+                </view>
+                <view wx:if="{{item.cardDesc}}">
+                    <text class="card-desc"> {{item.cardDesc}} </text>
+                </view>
+                <view wx:if="{{item.remark}}">
+                    <text class="card-desc"> {{item.remark}} </text>
+                </view>
+                <view class="card-btn-wrap">
+                    <view bindtap="lossCard" class="card-btn" data-index="{{index}}" wx:if="{{item.status=='1'}}">去挂失</view>
+                    <view bindtap="foundCard" class="card-btn" data-index="{{index}}" wx:if="{{item.status=='2'}}">解除挂失</view>
+                </view>
+                <view bindtap="editCard" class="card-btn-edit" data-index="{{index}}">
+                    <image class="card-btn-edit-img" mode="aspectFit" src="../../assets/imgs/edit.png"></image>
+                </view>
+                <view bindtap="rechargeCard" class="card-btn-recharge" data-index="{{index}}">充值</view>
+                <view class="card-loss" hidden="{{item.cardStatus!=5}}">
+                    <view bindtap="unbindCard" class="card-btn card-loss-btn" data-index="{{index}}">解绑卡</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="nocard" hidden="{{list.length>0}}">
+        <image class="nocard-bg" src="../../assets/imgs/card-empty.png"></image>
+        <text class="nocard-text">你还没有绑定任何卡片噢~</text>
+        <view bindtap="addCard" class="nocard-btn-add">新增卡片</view>
+    </view>
+</view>
+<view class="unbind" hidden="{{!unbindingVisible}}">
+    <view class="unbind-bg">
+        <view class="unbind-content">
+            <view class="unbind-card-no">卡号:{{list[index].cardNo}}</view>
+            <view class="unbind-tips">是否确定解绑该卡片</view>
+            <view class="unbind-tips2">
+                <view class="unbind-img-info-wrap">
+                    <image class="unbind-img-info" mode="aspectFit" src="../../assets/imgs/info.png"></image>
+                </view>
+                <text class="unbind-tips2-text" wx:if="{{list[index].useWay=='1'}}">注意：卡是离线使用的，解绑后，卡上的离线余额还可以继续使用，直到用完为止</text>
+                <text class="unbind-tips2-text" wx:if="{{list[index].useWay=='0'}}">注意：解绑后，该卡将无法再使用，立即生效！</text>
+            </view>
+            <view class="unbind-btn-wrap">
+                <view bindtap="confirmUnbind" class="unbind-btn unbind-btn-blue">确定</view>
+                <view class="unbind-btn-line"></view>
+                <view bindtap="cancelUnbind" class="unbind-btn">取消</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="unbind" hidden="{{!lossVisible}}">
+    <view class="unbind-bg">
+        <view class="unbind-content">
+            <view class="unbind-card-no">卡号:{{list[index].cardNo}}</view>
+            <view class="unbind-tips3 unbind-tips3-top">是否挂失该卡？</view>
+            <view class="unbind-tips2">
+                <view class="unbind-img-info-wrap">
+                    <image class="unbind-img-info" mode="aspectFit" src="../../assets/imgs/info.png"></image>
+                </view>
+                <text class="unbind-tips2-text" wx:if="{{list[index].useWay=='1'}}">注意：挂失后，该卡无法再领款充值，因卡是离线使用的，卡上的离线余额还可以继续使用，直到用完为止</text>
+                <text class="unbind-tips2-text" wx:if="{{list[index].useWay=='0'}}">挂失后，该卡无法再使用，重新在小程序上解除挂失才能恢复正常</text>
+            </view>
+            <view class="unbind-btn-wrap">
+                <view bindtap="confirmLoss" class="unbind-btn unbind-btn-blue">确定</view>
+                <view class="unbind-btn-line"></view>
+                <view bindtap="cancelLoss" class="unbind-btn">取消</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="unbind" hidden="{{!foundVisible}}">
+    <view class="unbind-bg">
+        <view class="unbind-content">
+            <view class="unbind-card-no">卡号:{{list[index].cardNo}}</view>
+            <view class="unbind-tips3 unbind-tips3-top">是否解除挂失？</view>
+            <view class="unbind-tips2">
+                <view class="unbind-img-info-wrap">
+                    <image class="unbind-img-info" mode="aspectFit" src="../../assets/imgs/info.png"></image>
+                </view>
+                <text class="unbind-tips2-text">解除挂失后，卡片恢复正常</text>
+            </view>
+            <view class="unbind-btn-wrap">
+                <view bindtap="confirmFound" class="unbind-btn unbind-btn-blue">确定</view>
+                <view class="unbind-btn-line"></view>
+                <view bindtap="cancelFound" class="unbind-btn">取消</view>
+            </view>
+        </view>
+    </view>
+</view>
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<oauth bind:oauth="onOAuth"></oauth>
+<wxs module="util" src="../../utils/util.wxs" />

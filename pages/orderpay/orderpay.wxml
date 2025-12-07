@@ -1,0 +1,56 @@
+<offline bindreload="reload" wx:if="{{offline}}"></offline>
+<view class="main-container container flex-column">
+    <view class="content flex-one border-radius flex-column">
+        <view class="flex-row userinfo">
+            <image bindtap="bindViewTap" class="userinfo-avatar" mode="cover" src="{{userInfo.avatar}}"></image>
+            <view class="index-info-warp">
+                <view class="userinfo-name" hidden="{{!userInfo.avatar&&!userInfo.nickname}}">{{userInfo.nickname}}</view>
+                <view class="projectName">{{device.deptName}} 欢迎使用！</view>
+            </view>
+        </view>
+        <view class="product-info-txt">
+            <view class="label">
+                <text>设备位置：{{device.address+' '+device.position}} </text>
+            </view>
+            <view class="projectName">设备编号：{{device.devNo}} {{product.prodName}}</view>
+        </view>
+        <view class="list-title">请选择取件订单：</view>
+        <view bindtap="itemSelected" class="item_container" data-index="{{index}}" wx:for="{{orderList}}" wx:key="id">
+            <image class="select_icon" src="{{item.isSelected?'../../assets/imgs/sel.png':'../../assets/imgs/unsel.png'}}"></image>
+            <view class="channel-text1">
+                <view> {{item.orderCode}} <span style="color: rgb(206, 153, 74);">{{item.pay?'已支付':'未支付'}}</span>
+                </view>
+                <view>
+                    <text class="channel-info">所在柜号：<text class="info">{{item.cellNo}}</text>
+                    </text>
+                    <text class="channel-money">订单金额：<text class="money">{{util.toFixed(item.money)}} </text>元 </text>
+                </view>
+            </view>
+        </view>
+        <view class="tips">应付金额：{{util.toFixed(totalMoney)}} 元</view>
+        <view class="product-desc-txt">
+            <text>
+         {{product.description}}
+        </text>
+        </view>
+        <view class="channel">
+            <view bindtap="payTypeSelect" class="channel-item" data-type="1" hidden="{{util.indexOf(product.consumePayMode,'wallet')==-1}}">
+                <image class="channel-img" src="../../assets/imgs/wallet.png"></image>
+                <text class="channel-text1">云钱包</text>
+                <text class="channel-text2">({{wallet.frozeMoney>0?'进行中:'+util.toFixed(wallet.frozeMoney):wallet.walletName}})</text>
+                <text class="channel-text3">可用余额：{{util.toFixed(wallet.balance-wallet.frozeMoney)}} 元</text>
+                <radio checked="{{payChannel==1}}" disabled="{{!walletAvailble}}"></radio>
+            </view>
+            <view bindtap="payTypeSelect" class="channel-item" data-type="2" hidden="{{util.indexOf(product.consumePayMode,'wechat')==-1}}">
+                <image class="channel-img" src="../../assets/imgs/wechat.png"></image>
+                <text class="channel-text1">微信支付</text>
+                <text class="channel-text2"></text>
+                <text class="channel-text3"></text>
+                <radio checked="{{payChannel==2}}"></radio>
+            </view>
+        </view>
+        <button bindtap="payTap" class="btn recharge-btn" hidden="{{product.consumePayMode==''}}">{{payBtnStr}}</button>
+    </view>
+</view>
+<oauth bind:oauth="onOAuth"></oauth>
+<wxs module="util" src="../../utils/util.wxs" />
